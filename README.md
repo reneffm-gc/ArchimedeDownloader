@@ -39,6 +39,8 @@ Das serielle Übertragungs- und Speicherprotokoll basiert auf dem `cressi_edy`-P
 
 ```text
 ArchimedeDownloader/
+├── LICENSE
+├── README.md
 ├── ArchimedeDownloader.slnx
 ├── ArchimedeDownloader/                  # WPF-Hauptanwendung (ArchiLog)
 │   ├── MainWindow.xaml(.cs)              # Hauptfenster & UI-Logik
@@ -72,3 +74,19 @@ dotnet test ArchimedeDownloader.slnx
 - Alle physikalischen Größen werden gemäß UDDF-3.2.0-Spezifikation in SI-Einheiten exportiert (Tiefe in Metern, Zeit in Sekunden, Temperatur in Kelvin, Gasanteile als Faktor `0.000`–`1.000`).
 - Verwendete Gasmischungen werden automatisch dedupliziert im Abschnitt `<gasdefinitions>` abgelegt und in den Wegpunkten referenziert.
 - Fehlende Start- oder End-Oberflächenpunkte (`0.0 m`) werden beim Export sauber ergänzt, damit das Profil in Logbuchprogrammen vollständig dargestellt wird.
+
+## Lizenz & Drittanbieter-Hinweise
+
+Dieses Projekt steht unter der **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)** – siehe [LICENSE](LICENSE) für den vollständigen Lizenztext.
+
+### libdivecomputer
+
+Die Protokoll-, Speicherlayout-, Ringpuffer- und Parser-Implementierungen im Ordner `ArchimedeDownloader/Protocol/` sind C#-Portierungen bzw. Ableitungen aus **[libdivecomputer](https://www.libdivecomputer.org/)** (Copyright Jef Driesen und libdivecomputer-Mitwirkende), ursprünglich lizenziert unter der **GNU Lesser General Public License v2.1 or later (`LGPL-2.1-or-later`)**:
+
+- `ArchimedeDownloader/Protocol/CressiEdyDevice.cs` (basiert auf `cressi_edy.c`)
+- `ArchimedeDownloader/Protocol/CressiEdyLayout.cs` (basiert auf `cressi_edy.c`)
+- `ArchimedeDownloader/Protocol/CressiEdyParser.cs` (basiert auf `cressi_edy_parser.c`)
+- `ArchimedeDownloader/Protocol/RingBuffer.cs` (basiert auf `ringbuffer.c`)
+- `ArchimedeDownloader/Protocol/RingBufferStream.cs` (basiert auf `rbstream.c`)
+
+Gemäß der LGPL-2.1-or-later werden diese abgeleiteten Teile im Rahmen dieses Projekts unter der **GPL-3.0-or-later** weitergegeben.

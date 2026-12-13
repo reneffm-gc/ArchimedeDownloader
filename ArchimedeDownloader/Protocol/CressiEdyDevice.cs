@@ -1,4 +1,12 @@
-﻿using ArchiLog.Localization;
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Copyright (C) 2026 René Bretz
+//
+// Ported from libdivecomputer (src/cressi_edy.c):
+// Copyright (C) Jef Driesen and libdivecomputer contributors
+// Original source licensed under LGPL-2.1-or-later (https://www.libdivecomputer.org/)
+
+using ArchiLog.Localization;
 using ArchiLog.Models;
 
 namespace ArchiLog.Protocol;

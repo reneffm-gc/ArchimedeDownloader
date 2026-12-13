@@ -1,4 +1,12 @@
-﻿namespace ArchiLog.Protocol;
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Copyright (C) 2026 René Bretz
+//
+// Ported from libdivecomputer (src/rbstream.c):
+// Copyright (C) Jef Driesen and libdivecomputer contributors
+// Original source licensed under LGPL-2.1-or-later (https://www.libdivecomputer.org/)
+
+namespace ArchiLog.Protocol;
 
 /// <summary>
 /// Port of libdivecomputer rbstream.c (backward direction) for reading dive profiles
