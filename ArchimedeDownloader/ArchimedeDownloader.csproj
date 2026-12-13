@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net11.0-windows</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UseWPF>true</UseWPF>
+        <Company>ReneFFM</Company>
+        <Product>ArchiLog</Product>
+        <AssemblyVersion>1.0</AssemblyVersion>
+        <FileVersion>1.0</FileVersion>
+        <PackageId>ArchiLog</PackageId>
+        <Authors>ArchiLog</Authors>
+        <AssemblyName>ArchiLog</AssemblyName>
+        <RootNamespace>ArchiLog</RootNamespace>
+        <LangVersion>12</LangVersion>
+        <ApplicationIcon>Assets\ArchiLog.ico</ApplicationIcon>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Resource Include="Assets\ArchiLog.ico" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="System.IO.Ports" Version="11.0.0" />
+    </ItemGroup>
+
+</Project>

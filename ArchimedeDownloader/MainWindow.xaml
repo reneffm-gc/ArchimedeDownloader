@@ -1,0 +1,284 @@
+﻿<Window x:Class="ArchiLog.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:ArchiLog.Controls"
+        xmlns:loc="clr-namespace:ArchiLog.Localization"
+        Title="{Binding WindowTitle, Source={x:Static loc:AppStrings.Instance}}"
+        Icon="Assets/ArchiLog.ico"
+        Height="740"
+        Width="1020"
+        MinHeight="580"
+        MinWidth="860"
+        Background="{StaticResource WindowBackgroundBrush}"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="195"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 1. Verbindung, Download & Sprache -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" LastChildFill="False">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Left">
+                        <TextBlock Text="{Binding ComPortLabel, Source={x:Static loc:AppStrings.Instance}}"
+                                   VerticalAlignment="Center"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1E2B38"
+                                   Margin="0,0,8,0"/>
+                        <ComboBox x:Name="PortComboBox"
+                                  Width="130"
+                                  Height="32"
+                                  VerticalContentAlignment="Center"
+                                  SelectionChanged="PortComboBox_SelectionChanged"
+                                  Margin="0,0,8,0"/>
+                        <Button x:Name="RefreshPortsButton"
+                                Content="{Binding RefreshButton, Source={x:Static loc:AppStrings.Instance}}"
+                                Style="{StaticResource BaseButtonStyle}"
+                                Click="RefreshPortsButton_Click"
+                                Margin="0,0,14,0"/>
+                        <Button x:Name="DownloadButton"
+                                Content="{Binding DownloadButton, Source={x:Static loc:AppStrings.Instance}}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Click="DownloadButton_Click"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="CancelButton"
+                                Content="{Binding CancelButton, Source={x:Static loc:AppStrings.Instance}}"
+                                Style="{StaticResource BaseButtonStyle}"
+                                Click="CancelButton_Click"
+                                IsEnabled="False"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Right">
+                        <Border x:Name="DeviceBadge"
+                                Background="#E8F2FC"
+                                BorderBrush="#BFD8F0"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="10,4"
+                                VerticalAlignment="Center"
+                                Margin="0,0,12,0"
+                                Visibility="Collapsed">
+                            <TextBlock x:Name="DeviceBadgeText"
+                                       Foreground="#0C5290"
+                                       FontWeight="SemiBold"
+                                       FontSize="12"/>
+                        </Border>
+
+                        <TextBlock Text="{Binding LanguageLabel, Source={x:Static loc:AppStrings.Instance}}"
+                                   VerticalAlignment="Center"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   FontSize="12.5"
+                                   Margin="0,0,6,0"/>
+                        <ComboBox x:Name="LanguageComboBox"
+                                  Width="105"
+                                  Height="30"
+                                  VerticalContentAlignment="Center"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValuePath="Language"
+                                  SelectionChanged="LanguageComboBox_SelectionChanged"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Fortschritt -->
+                <Grid Grid.Row="1" Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="StatusText"
+                               Grid.Row="0"
+                               Grid.Column="0"
+                               Text="{Binding InitialStatusHint, Source={x:Static loc:AppStrings.Instance}}"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="12.5"
+                               Margin="0,0,8,6"/>
+
+                    <TextBlock x:Name="ProgressPercentText"
+                               Grid.Row="0"
+                               Grid.Column="1"
+                               Text=""
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,6"/>
+
+                    <ProgressBar x:Name="DownloadProgressBar"
+                                 Grid.Row="1"
+                                 Grid.ColumnSpan="2"
+                                 Height="8"
+                                 Minimum="0"
+                                 Maximum="100"
+                                 Value="0"
+                                 Foreground="{StaticResource PrimaryBrush}"
+                                 Background="#E4ECF4"
+                                 BorderThickness="0"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- 2. Liste der Tauchgänge -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding DownloadedDivesTitle, Source={x:Static loc:AppStrings.Instance}}"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1E2B38"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="SelectionSummaryText"
+                                   Text=""
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   FontSize="12.5"
+                                   VerticalAlignment="Center"
+                                   Margin="10,1,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                        <Button x:Name="SelectAllButton"
+                                Content="{Binding SelectAllButton, Source={x:Static loc:AppStrings.Instance}}"
+                                Style="{StaticResource BaseButtonStyle}"
+                                Padding="10,4"
+                                FontSize="12"
+                                Click="SelectAllButton_Click"
+                                IsEnabled="False"
+                                Margin="10,0,6,0"/>
+                        <Button x:Name="SelectNoneButton"
+                                Content="{Binding SelectNoneButton, Source={x:Static loc:AppStrings.Instance}}"
+                                Style="{StaticResource BaseButtonStyle}"
+                                Padding="10,4"
+                                FontSize="12"
+                                Click="SelectNoneButton_Click"
+                                IsEnabled="False"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <DataGrid x:Name="DivesDataGrid"
+                          Grid.Row="1"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          CanUserReorderColumns="False"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#E8EEF5"
+                          RowBackground="#FFFFFF"
+                          AlternatingRowBackground="#F9FBFD"
+                          BorderBrush="{StaticResource BorderBrushLight}"
+                          BorderThickness="1"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          RowHeight="32"
+                          SelectionChanged="DivesDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn x:Name="ExportColumn" Width="62">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn x:Name="NumberColumn" Binding="{Binding DiveNumber}" IsReadOnly="True" Width="55"/>
+                        <DataGridTextColumn x:Name="DateTimeColumn" Binding="{Binding StartTimeFormatted}" IsReadOnly="True" Width="155"/>
+                        <DataGridTextColumn x:Name="MaxDepthColumn" Binding="{Binding MaxDepthFormatted}" IsReadOnly="True" Width="100"/>
+                        <DataGridTextColumn x:Name="AvgDepthColumn" Binding="{Binding AvgDepthFormatted}" IsReadOnly="True" Width="90"/>
+                        <DataGridTextColumn x:Name="DurationColumn" Binding="{Binding DurationFormatted}" IsReadOnly="True" Width="85"/>
+                        <DataGridTextColumn x:Name="MinTempColumn" Binding="{Binding MinTemperatureFormatted}" IsReadOnly="True" Width="95"/>
+                        <DataGridTextColumn x:Name="GasColumn" Binding="{Binding GasSummary}" IsReadOnly="True" Width="120"/>
+                        <DataGridTextColumn x:Name="SamplesColumn" Binding="{Binding SampleCount}" IsReadOnly="True" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- 3. Tiefenprofil-Vorschau -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12" Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                    <TextBlock Text="{Binding ProfilePreviewTitle, Source={x:Static loc:AppStrings.Instance}}"
+                               FontSize="13.5"
+                               FontWeight="SemiBold"
+                               Foreground="#1E2B38"
+                               DockPanel.Dock="Left"/>
+                    <TextBlock x:Name="ProfileSummaryText"
+                               Text=""
+                               FontSize="12"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               DockPanel.Dock="Right"
+                               VerticalAlignment="Center"/>
+                </DockPanel>
+
+                <controls:DiveProfileCanvas x:Name="ProfileCanvas" Grid.Row="1"/>
+            </Grid>
+        </Border>
+
+        <!-- 4. Verbindungsprotokoll (aufklappbar) -->
+        <Expander Grid.Row="3"
+                  Header="{Binding ShowConnectionLogHeader, Source={x:Static loc:AppStrings.Instance}}"
+                  IsExpanded="False"
+                  Foreground="{StaticResource TextMutedBrush}"
+                  Margin="0,0,0,10">
+            <Border Background="#FFFFFF"
+                    BorderBrush="{StaticResource BorderBrushLight}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Margin="0,6,0,0">
+                <TextBox x:Name="LogTextBox"
+                         Height="110"
+                         IsReadOnly="True"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto"
+                         BorderThickness="0"
+                         Padding="8"
+                         FontFamily="Consolas"
+                         FontSize="11.5"
+                         Foreground="#2B3B4B"/>
+            </Border>
+        </Expander>
+
+        <!-- 5. Export-Leiste -->
+        <DockPanel Grid.Row="4">
+            <TextBlock Text="{Binding ExportFormatHint, Source={x:Static loc:AppStrings.Instance}}"
+                       VerticalAlignment="Center"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       FontSize="12"
+                       DockPanel.Dock="Left"/>
+
+            <Button x:Name="ExportUddfButton"
+                    Content="{Binding ExportUddfButton, Source={x:Static loc:AppStrings.Instance}}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Click="ExportUddfButton_Click"
+                    IsEnabled="False"
+                    DockPanel.Dock="Right"
+                    Margin="10,0,0,0"/>
+        </DockPanel>
+    </Grid>
+</Window>

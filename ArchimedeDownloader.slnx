@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ArchimedeDownloader.Tests/ArchimedeDownloader.Tests.csproj" />
+  <Project Path="ArchimedeDownloader/ArchimedeDownloader.csproj" />
+</Solution>
